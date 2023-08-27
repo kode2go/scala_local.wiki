@@ -102,6 +102,45 @@ sudo systemctl restart nginx
 
 ![image](https://github.com/kode2go/scala_local/assets/29664888/fb6089f3-2652-4c73-9f4f-59b8362cf5d6)
 
+# Dockerize
+
+1. Create docker file: `xxx@ubuntu-focal-1:~/play/play-samples/play-java-hello-world-tutorial$ cat Dockerfile`:
+
+```
+# Use an official OpenJDK image as the base image
+FROM openjdk:11-jre-slim
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the built application package to the container
+COPY target/universal/play-java-hello-world-tutorial-1.0-SNAPSHOT.zip .
+
+# Install unzip
+RUN apt-get update && apt-get install -y unzip
+
+# Extract the application package
+RUN unzip play-java-hello-world-tutorial-1.0-SNAPSHOT.zip && rm play-java-hello-world-tutorial-1.0-SNAPSHOT.zip
+
+# Update the working directory to the extracted directory
+WORKDIR /app/play-java-hello-world-tutorial-1.0-SNAPSHOT
+
+# Set the entry point for the container
+CMD ["./bin/play-java-hello-world-tutorial", "-Dhttp.port=9000"]
+```
+
+2. Build:
+
+```
+sudo docker build -t play-app:1.0 .
+```
+
+3. Run:
+
+```
+sudo docker run -p 9000:9000 play-app:1.0
+```
+
 
 # Nginx Debug
 
