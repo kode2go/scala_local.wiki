@@ -141,6 +141,12 @@ sudo docker build -t play-app:1.0 .
 sudo docker run -p 9000:9000 play-app:1.0
 ```
 
+Run in background:
+
+```
+sudo docker run -d -p 9000:9000 play-app:1.0
+```
+
 
 # Nginx Debug
 
